@@ -19,6 +19,17 @@
         <div class="glow blob-2"></div>
     </div>
 
+    <!-- SVG Icon Gradients -->
+    <svg width="0" height="0" viewBox="0 0 0 0" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+        <defs>
+            <linearGradient id="neon-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3B82F6" />
+                <stop offset="50%" stop-color="#A855F7" />
+                <stop offset="100%" stop-color="#EC4899" />
+            </linearGradient>
+        </defs>
+    </svg>
+
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
@@ -27,12 +38,12 @@
                     alt="NightOwl Logo" class="nav-logo">
             </a>
             <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#features">Features</a>
-                <a href="#how-it-works">How It Works</a>
-                <a href="#showcase">Showcase</a>
+                <a href="#" data-modal="about">About</a>
+                <a href="#" data-modal="features">Features</a>
+                <a href="#" data-modal="how-it-works">How It Works</a>
+                <a href="#" data-modal="showcase">Showcase</a>
             </div>
-            <a href="#join" class="btn btn-nav">Join Now</a>
+            <a href="#" class="btn btn-nav" data-modal="join">Join Now</a>
         </div>
     </nav>
 
@@ -51,12 +62,14 @@
             <p class="hero-subtitle">NightOwl connects students across colleges to collaborate on projects, hackathons,
                 and innovation.</p>
             <div class="hero-cta">
-                <a href="#join" class="btn btn-primary">Join Now</a>
-                <a href="#showcase" class="btn btn-secondary">Explore Teams</a>
+                <a href="#" class="btn btn-primary" data-modal="join">Join Now</a>
+                <a href="#" class="btn btn-secondary" data-modal="showcase">Explore Teams</a>
             </div>
         </div>
     </section>
 
+    <!-- Hidden Store for Modals -->
+    <div id="section-store" style="display: none;">
     <!-- About Section -->
     <section class="about" id="about">
         <div class="container">
@@ -67,17 +80,38 @@
             </div>
             <div class="grid about-grid">
                 <div class="glass-card about-card reveal" style="transition-delay: 0.1s;">
-                    <div class="icon">🌍</div>
+                    <div class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="url(#neon-gradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="animated-icon icon-networking">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            <path d="M2 12h20"></path>
+                        </svg>
+                    </div>
                     <h3>Cross-College Networking</h3>
                     <p>Meet developers, designers, and founders from top universities globally.</p>
                 </div>
                 <div class="glass-card about-card reveal" style="transition-delay: 0.2s;">
-                    <div class="icon">🚀</div>
+                    <div class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="url(#neon-gradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="animated-icon icon-building">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                        </svg>
+                    </div>
                     <h3>Build Real Projects</h3>
                     <p>Turn your startup ideas into reality with a team that matches your ambition.</p>
                 </div>
                 <div class="glass-card about-card reveal" style="transition-delay: 0.3s;">
-                    <div class="icon">🏆</div>
+                    <div class="icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="url(#neon-gradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="animated-icon icon-hackathon">
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                            <path d="M4 22h16"></path>
+                            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                        </svg>
+                    </div>
                     <h3>Find Hackathon Teammates</h3>
                     <p>Never join a hackathon solo again. Find the perfect complement to your skills.</p>
                 </div>
@@ -207,6 +241,15 @@
             </div>
         </div>
     </section>
+    </div> <!-- End Section Store -->
+
+    <!-- Reusable Modal System -->
+    <div class="modal-overlay" id="main-modal">
+        <div class="modal-container glass-card" role="dialog" aria-modal="true">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <div class="modal-content-area" id="modal-content"></div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer>
