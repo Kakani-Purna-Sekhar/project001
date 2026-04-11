@@ -30,13 +30,27 @@ document.addEventListener('DOMContentLoaded', () => {
         revealOnScroll.observe(reveal);
     });
 
-    // Custom cursor glow effect
+    // Enhanced cursor glow effect with lerping
     const cursorGlow = document.querySelector('.cursor-glow');
     if (cursorGlow) {
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let glowX = mouseX;
+        let glowY = mouseY;
+        
         document.addEventListener('mousemove', (e) => {
-            cursorGlow.style.left = e.clientX + 'px';
-            cursorGlow.style.top = e.clientY + 'px';
+            mouseX = e.clientX;
+            mouseY = e.clientY;
         });
+
+        function animateGlow() {
+            glowX += (mouseX - glowX) * 0.15;
+            glowY += (mouseY - glowY) * 0.15;
+            cursorGlow.style.left = glowX + 'px';
+            cursorGlow.style.top = glowY + 'px';
+            requestAnimationFrame(animateGlow);
+        }
+        animateGlow();
     }
 
     // Modal System
@@ -59,12 +73,18 @@ document.addEventListener('DOMContentLoaded', () => {
         modalContent.appendChild(targetSection);
         currentOpenSection = targetSection;
 
-        // Ensure animations trigger immediately inside modal by manually adding 'active'
-        targetSection.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+        // Reset and re-trigger reveal animations
+        const reveals = targetSection.querySelectorAll('.reveal');
+        reveals.forEach(el => el.classList.remove('active'));
 
         // Show modal
         modalOverlay.classList.add('active');
         document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        
+        // Delay activation slightly to allow modal to start mounting
+        setTimeout(() => {
+            reveals.forEach(el => el.classList.add('active'));
+        }, 10);
     }
 
     function closeModal() {
@@ -76,6 +96,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // After animation finishes, move the section back to the store
         setTimeout(() => {
             if (currentOpenSection) {
+                // Clear active states on close so they animate again next time
+                currentOpenSection.querySelectorAll('.reveal').forEach(el => el.classList.remove('active'));
+                
                 sectionStore.appendChild(currentOpenSection);
                 currentOpenSection = null;
                 modalContent.innerHTML = '';
@@ -111,4 +134,71 @@ document.addEventListener('DOMContentLoaded', () => {
             closeModal();
         }
     });
+
+    // Particle Background System
+    const canvas = document.getElementById('particles-canvas');
+    if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+                const colors = ['rgba(59, 130, 246, 0.6)', 'rgba(168, 85, 247, 0.5)'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x > width) this.x = 0;
+                else if (this.x < 0) this.x = width;
+                if (this.y > height) this.y = 0;
+                else if (this.y < 0) this.y = height;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleDensity = window.innerWidth < 768 ? 20000 : 15000;
+            let numParticles = Math.floor((width * height) / particleDensity);
+            if(numParticles > 100) numParticles = 100; // Cap to prevent performance hits
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    }
 });

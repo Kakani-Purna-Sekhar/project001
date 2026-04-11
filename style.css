@@ -115,10 +115,10 @@ section {
 }
 
 .glass-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-10px);
     background: rgba(255, 255, 255, 0.035);
-    border-color: rgba(168, 85, 247, 0.3);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(168, 85, 247, 0.15);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 40px rgba(168, 85, 247, 0.25);
 }
 
 /* Buttons */
@@ -141,11 +141,12 @@ section {
     background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
     color: white;
     box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.6);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.8), 0 0 20px rgba(59, 130, 246, 0.6);
 }
 
 .btn-secondary {
@@ -153,11 +154,14 @@ section {
     color: white;
     border: 1px solid rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
 }
 
 .btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(168, 85, 247, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
 }
 
 .btn-nav {
@@ -561,13 +565,27 @@ section {
     margin-bottom: 40px;
 }
 
-/* Footer */
-footer {
-    background: rgba(0, 0, 0, 0.5);
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 80px 0 40px;
+/* Footer Enhancements */
+.enhanced-footer {
+    background: rgba(0, 0, 0, 0.8);
     position: relative;
     z-index: 10;
+    padding: 80px 0 40px;
+}
+
+.footer-glow-line {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-primary), var(--accent-secondary), transparent);
+    box-shadow: 0 0 20px 2px rgba(168, 85, 247, 0.6);
+}
+
+.footer-tagline {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
 }
 
 .footer-container {
@@ -727,13 +745,13 @@ footer {
     position: fixed;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, rgba(0, 0, 0, 0) 60%);
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, rgba(59, 130, 246, 0.05) 30%, rgba(0, 0, 0, 0) 60%);
     border-radius: 50%;
     pointer-events: none;
     transform: translate(-50%, -50%);
     z-index: 9999;
-    transition: left 0.1s ease-out, top 0.1s ease-out;
     display: none;
+    will-change: left, top;
 }
 
 @media (hover: hover) and (pointer: fine) {
