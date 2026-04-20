@@ -1,4 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Theme Toggle functionality
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLightMode = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLightMode ? 'light' : 'dark');
+        });
+    }
+
     // Navbar visual changes on scroll
     const navbar = document.querySelector('.navbar');
     window.addEventListener('scroll', () => {

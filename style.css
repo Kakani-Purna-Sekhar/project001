@@ -1,5 +1,6 @@
 :root {
     --bg-color: #05050A;
+    --bg-gradient-start: #151525;
     --text-main: #FFFFFF;
     --text-muted: #A0A0B0;
     --accent-primary: #A855F7; /* Neon Purple */
@@ -10,8 +11,48 @@
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-hover: rgba(255, 255, 255, 0.06);
     
+    --nav-bg: rgba(5, 5, 10, 0.8);
+    --modal-bg: rgba(10, 10, 15, 0.95);
+    --footer-bg: rgba(0, 0, 0, 0.8);
+    
+    --hero-overlay-1: rgba(5, 5, 10, 0.95);
+    --hero-overlay-2: rgba(5, 5, 10, 0.7);
+    --hero-overlay-3: rgba(5, 5, 10, 0.4);
+
     --font-heading: 'Poppins', sans-serif;
     --font-body: 'Inter', sans-serif;
+}
+
+body.light-mode {
+    --bg-color: #F8FAFC;
+    --bg-gradient-start: #E2E8F0;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --glass-hover: rgba(255, 255, 255, 0.8);
+    
+    --nav-bg: rgba(248, 250, 252, 0.8);
+    --modal-bg: rgba(248, 250, 252, 0.95);
+    --footer-bg: rgba(241, 245, 249, 0.9);
+    
+    --hero-overlay-1: rgba(248, 250, 252, 0.95);
+    --hero-overlay-2: rgba(248, 250, 252, 0.85);
+    --hero-overlay-3: rgba(248, 250, 252, 0.7);
+}
+
+body.light-mode .glass-card {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .glass-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 40px rgba(168, 85, 247, 0.15);
+}
+
+body.light-mode .step-number {
+    -webkit-text-stroke: 1px rgba(0,0,0,0.2);
+    box-shadow: 0 0 20px rgba(0,0,0,0.05);
 }
 
 * {
@@ -26,11 +67,12 @@ html {
 
 body {
     background-color: var(--bg-color);
-    background-image: radial-gradient(circle at 50% -20%, #151525 0%, var(--bg-color) 80%);
+    background-image: radial-gradient(circle at 50% -20%, var(--bg-gradient-start) 0%, var(--bg-color) 80%);
     color: var(--text-main);
     font-family: var(--font-body);
     line-height: 1.7;
     overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 /* Typography */
@@ -151,7 +193,7 @@ section {
 
 .btn-secondary {
     background: rgba(255, 255, 255, 0.05);
-    color: white;
+    color: var(--text-main);
     border: 1px solid rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     transition: all 0.4s ease;
@@ -186,6 +228,63 @@ section {
     font-size: 1.125rem;
 }
 
+/* Theme Toggle */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.theme-toggle {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    outline: none;
+}
+
+.theme-toggle:hover {
+    background: var(--glass-hover);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.25);
+    border-color: rgba(168, 85, 247, 0.5);
+    color: var(--accent-primary);
+}
+
+.theme-toggle svg {
+    position: absolute;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease, color 0.4s ease;
+}
+
+.theme-toggle .sun-icon {
+    transform: translateY(30px) rotate(90deg) scale(0.5);
+    opacity: 0;
+}
+
+.theme-toggle .moon-icon {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+}
+
+body.light-mode .theme-toggle .sun-icon {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+}
+
+body.light-mode .theme-toggle .moon-icon {
+    transform: translateY(-30px) rotate(-90deg) scale(0.5);
+    opacity: 0;
+}
+
 /* Navigation */
 .navbar {
     position: fixed;
@@ -198,7 +297,7 @@ section {
 
 .navbar.scrolled {
     padding: 12px 0;
-    background: rgba(5, 5, 10, 0.8);
+    background: var(--nav-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--glass-border);
@@ -214,7 +313,7 @@ section {
     font-family: var(--font-heading);
     font-weight: 800;
     font-size: 1.5rem;
-    color: white;
+    color: var(--text-main);
     text-decoration: none;
     letter-spacing: -0.5px;
 }
@@ -256,7 +355,7 @@ section {
 }
 
 .nav-links a:hover {
-    color: white;
+    color: var(--text-main);
 }
 
 /* Background Effects */
@@ -332,8 +431,9 @@ section {
     width: 100%;
     pointer-events: none;
     height: 100%;
-    background: linear-gradient(to right, rgba(5, 5, 10, 0.95) 0%, rgba(5, 5, 10, 0.7) 40%, rgba(5, 5, 10, 0.4) 100%);
+    background: linear-gradient(to right, var(--hero-overlay-1) 0%, var(--hero-overlay-2) 40%, var(--hero-overlay-3) 100%);
     z-index: -1;
+    transition: background 0.5s ease;
 }
 
 @keyframes fadeInVideo {
@@ -446,7 +546,7 @@ section {
 .feature-card h3 {
     font-size: 1.5rem;
     margin-bottom: 12px;
-    color: white;
+    color: var(--text-main);
 }
 
 /* How It Works */
@@ -510,7 +610,7 @@ section {
 .step-content h3 {
     font-size: 1.5rem;
     margin-bottom: 8px;
-    color: white;
+    color: var(--text-main);
 }
 
 /* Showcase Section */
@@ -537,7 +637,7 @@ section {
 .showcase-info h3 {
     font-size: 1.25rem;
     margin-bottom: 8px;
-    color: white;
+    color: var(--text-main);
 }
 
 .showcase-info p {
@@ -569,10 +669,11 @@ section {
 
 /* Footer Enhancements */
 .enhanced-footer {
-    background: rgba(0, 0, 0, 0.8);
+    background: var(--footer-bg);
     position: relative;
     z-index: 10;
     padding: 80px 0 40px;
+    transition: background 0.5s ease;
 }
 
 .footer-glow-line {
@@ -612,7 +713,7 @@ section {
 }
 
 .link-group h4 {
-    color: white;
+    color: var(--text-main);
     margin-bottom: 20px;
     font-size: 1.1rem;
 }
@@ -650,7 +751,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--text-main);
     text-decoration: none;
     transition: all 0.3s ease;
     font-weight: 600;
@@ -691,13 +792,13 @@ section {
     width: 100%;
     max-width: 1100px;
     max-height: 90vh;
-    background: rgba(10, 10, 15, 0.95);
+    background: var(--modal-bg);
     border: 1px solid rgba(168, 85, 247, 0.3);
     border-radius: 20px;
     padding: 40px 20px;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), 0 0 50px rgba(168, 85, 247, 0.15);
     transform: scale(0.95) translateY(20px);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.5s ease;
     overflow-y: auto;
 }
 
